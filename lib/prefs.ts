@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { readSaved } from "./saved";
-import { PREFS_KEY } from "./theme-script";
+import { DEFAULT_THEME, PREFS_KEY } from "./theme-script";
 
 export type Theme = "system" | "light" | "dark";
 
@@ -22,7 +22,7 @@ export interface Prefs {
   voiceEngine: "browser" | "device";
 }
 
-const DEFAULTS: Prefs = { multi: true, reviewVoice: true, theme: "system", reminders: false, view: "all", push: false, voiceEngine: "browser" };
+const DEFAULTS: Prefs = { multi: true, reviewVoice: true, theme: DEFAULT_THEME, reminders: false, view: "all", push: false, voiceEngine: "browser" };
 
 let prefs: Prefs = DEFAULTS;
 let loaded = false;
