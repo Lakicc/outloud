@@ -1,0 +1,61 @@
+name: iPhone app
+
+# Builds Outloud for iPhone without a paid Apple developer account. The .ipa is not
+# signed: install it with Sideloadly, which signs it with your own Apple ID.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios-build]
+
+concurrency:
+  group: ios-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    # Expo SDK 58 needs Xcode 26.4 or newer.
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
+      # The phone app bundles the shared files in lib/ from the root.
+      - run: npm ci --ignore-scripts
+      - run: npm ci
+        working-directory: mobile
+      - name: Generate the iOS project
+        run: npx expo prebuild --platform ios
+        working-directory: mobile
+      - name: Build without signing
+        working-directory: mobile/ios
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace Outloud.xcworkspace \
+            -scheme Outloud \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee xcodebuild.log | grep -E "error:|warning: Run script|BUILD " || { tail -n 150 xcodebuild.log; exit 1; }
+          grep -q "BUILD SUCCEEDED" xcodebuild.log || { tail -n 150 xcodebuild.log; exit 1; }
+      - name: Package the .ipa
+        working-directory: mobile/ios
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Outloud.app Payload/
+          zip -qry ../Outloud.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Outloud-ipa
+          path: mobile/Outloud.ipa
+          if-no-files-found: error
+          retention-days: 30

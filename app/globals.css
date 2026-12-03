@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* The phone app is a separate project with its own styles. */
+@source not "../mobile";
+
+@theme {
+  --color-ink: #0c0d12;
+  --color-muted: #6a6d7a;
+  --color-faint: #868996;
+  --color-line: #e4e6ee;
+  --color-surface: #f4f5f9;
+  --color-brand: #1b3df2;
+  --color-brand-deep: #1530c4;
+  --color-brand-tint: #e8ecff;
+  /* Brand-coloured text on tinted or plain surfaces; stays readable in dark mode. */
+  --color-brand-ink: #1b3df2;
+  --color-card: #ffffff;
+  --color-edge: rgba(12, 13, 18, 0.07);
+  --color-hover: rgba(12, 13, 18, 0.05);
+  --color-toast: #0c0d12;
+  --color-toast-ink: #ffffff;
+  --color-tile-high: #fdebe6;
+  --color-tile-low: #eef0f4;
+  --color-alert: #c2452a;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Dark theme for the app screen only. The landing page stays light. */
+html[data-app-theme="dark"] .app-root {
+  color-scheme: dark;
+  --color-ink: #ecedf3;
+  --color-muted: #a0a3b1;
+  --color-faint: #7b7e8d;
+  --color-line: #2a2c36;
+  --color-surface: #0f1014;
+  --color-brand: #5b72ff;
+  --color-brand-deep: #4a60f0;
+  --color-brand-tint: #1c2352;
+  --color-brand-ink: #9eacff;
+  --color-card: #1a1b23;
+  --color-edge: rgba(255, 255, 255, 0.09);
+  --color-hover: rgba(255, 255, 255, 0.07);
+  --color-toast: #ecedf3;
+  --color-toast-ink: #0c0d12;
+  --color-tile-high: #3a1f19;
+  --color-tile-low: #23252d;
+  --color-alert: #ff8a6b;
+  --wash-opacity: 0.3;
+}
+
+.app-root {
+  --wash-opacity: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-app-theme="dark"] body:has(.app-root) {
+  background: #0f1014;
+}
+
+::selection {
+  background: rgba(27, 61, 242, 0.18);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Motion primitives ---------- */
+
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(60px, 10px, 0); }
+}
+
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-70px, -8px, 0); }
+}
+
+@keyframes aurora {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, 4%, 0) scale(1.06); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  filter: blur(18px);
+  will-change: transform;
+}
+
+.wave-bar {
+  display: block;
+  width: 3px;
+  height: 18px;
+  border-radius: 9999px;
+  background: currentColor;
+  transform-origin: center;
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(120, 110, 200, 0.28) 20%,
+    rgba(120, 110, 200, 0.28) 80%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Printing a shared list ---------- */
+
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  body > *:not(.print-sheet) {
+    display: none !important;
+  }
+  .print-sheet {
+    display: block;
+  }
+  html,
+  html[data-app-theme="dark"] body:has(.app-root),
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

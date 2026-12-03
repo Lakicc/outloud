@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Outloud",
+    "slug": "outloud",
+    "scheme": "outloud",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lakicc.outloud",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.lakicc.outloud",
+      "adaptiveIcon": {
+        "backgroundColor": "#1b3df2",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Outloud uses the microphone to turn your voice into tasks.",
+          "speechRecognitionPermission": "Outloud turns your speech into text to create tasks."
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-notifications",
+      "expo-sharing",
+      "expo-font"
+    ]
+  }
+}
