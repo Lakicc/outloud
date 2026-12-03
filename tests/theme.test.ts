@@ -13,11 +13,13 @@ describe("theme before first paint", () => {
   it("starts light, even on a dark system", () => {
     expect(bootTheme(null, true)).toBe("light");
     expect(bootTheme({ multi: false }, true)).toBe("light");
+    // Saved by an earlier version, where "system" was the default nobody had to pick.
+    expect(bootTheme({ theme: "system" }, true)).toBe("light");
   });
 
   it("keeps what the visitor chose", () => {
     expect(bootTheme({ theme: "dark" }, false)).toBe("dark");
-    expect(bootTheme({ theme: "system" }, true)).toBe("dark");
-    expect(bootTheme({ theme: "system" }, false)).toBe("light");
+    expect(bootTheme({ theme: "system", themeChosen: true }, true)).toBe("dark");
+    expect(bootTheme({ theme: "system", themeChosen: true }, false)).toBe("light");
   });
 });
