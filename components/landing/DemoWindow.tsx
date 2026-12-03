@@ -250,15 +250,6 @@ const BatteryIcon = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const SignalIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 18 12" width="17" height="11" fill="currentColor" aria-hidden="true" {...p}>
-    <rect x="0" y="8" width="3" height="4" rx="1" />
-    <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
-    <rect x="10" y="3" width="3" height="9" rx="1" />
-    <rect x="15" y="0" width="3" height="12" rx="1" />
-  </svg>
-);
-
 /* ------------------------------------------------------------------ */
 /* MacBook                                                             */
 /* ------------------------------------------------------------------ */
@@ -363,10 +354,10 @@ function IPhone({ demo }: { demo: Demo }) {
             </div>
 
             {/* Status bar */}
-            <div className="absolute inset-x-0 top-0 z-20 flex h-[50px] items-center justify-between px-7 pt-[6px] text-ink">
+            <div className="absolute inset-x-0 top-0 z-20 flex h-[50px] items-center justify-between pl-7 pr-[14px] pt-[6px] text-ink">
               <span className="text-[14px] font-semibold tracking-tight">9:41</span>
+              {/* No room for signal bars beside the island at this size. */}
               <span className="flex items-center gap-1.5">
-                <SignalIcon />
                 <WifiIcon width={15} height={15} />
                 <BatteryIcon />
               </span>
