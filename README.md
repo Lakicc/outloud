@@ -8,6 +8,10 @@ Speak a task, and it lands on your list with a date, priority and tags. Outloud 
 
 *Dictating two tasks in one sentence, adding a third, then fixing its time with "no, make it 6".*
 
+![Outloud landing page: the headline above a laptop and a phone showing the app](docs/landing.png)
+
+*The [landing page](https://outloud-six.vercel.app).*
+
 ## Features
 
 **Capture**
