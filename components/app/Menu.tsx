@@ -56,7 +56,6 @@ function Action({
 }
 
 const THEMES: { value: Theme; label: string }[] = [
-  { value: "system", label: "System" },
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
 ];
@@ -210,7 +209,7 @@ export function Menu({
 
             <div className="px-3 pb-1 pt-2">
               <p className="mb-1.5 text-[12.5px] font-medium text-muted">Appearance</p>
-              <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface p-1 ring-1 ring-edge">
+              <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface p-1 ring-1 ring-edge">
                 {THEMES.map((t) => (
                   <button
                     key={t.value}

@@ -30,7 +30,7 @@ Speak a task, and it lands on your list with a date, priority and tags. Outloud 
 - **Reminders and PWA.** Optional notifications at the due time (9:00 for all-day tasks), installable with an offline shell. On their own, reminders fire while Outloud is open.
 - **Background reminders (optional).** With the push server configured (below), a device is notified even when Outloud is closed.
 - **Backup.** Export to JSON and import with Merge or Replace.
-- **Dark mode.** The app starts light; switch to dark or follow the system from the menu. The landing page stays light.
+- **Dark mode.** The app starts light; switch to dark from the menu. The landing page stays light.
 
 ## Stack
 

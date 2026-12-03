@@ -2,9 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 import { readSaved } from "./saved";
-import { DEFAULT_THEME, PREFS_KEY } from "./theme-script";
+import { PREFS_KEY } from "./theme-script";
 
-export type Theme = "system" | "light" | "dark";
+export type Theme = "light" | "dark";
 
 export interface Prefs {
   /** Split one sentence into several tasks. */
@@ -12,8 +12,6 @@ export interface Prefs {
   /** Show "Heard: ..." for a moment before a voice task is added. */
   reviewVoice: boolean;
   theme: Theme;
-  /** True once the theme was picked in the app. */
-  themeChosen: boolean;
   /** Fire reminders when a task comes due. */
   reminders: boolean;
   /** "today" shows only what is overdue or due today. */
@@ -24,19 +22,14 @@ export interface Prefs {
   voiceEngine: "browser" | "device";
 }
 
-const DEFAULTS: Prefs = { multi: true, reviewVoice: true, theme: DEFAULT_THEME, themeChosen: false, reminders: false, view: "all", push: false, voiceEngine: "browser" };
+const DEFAULTS: Prefs = { multi: true, reviewVoice: true, theme: "light", reminders: false, view: "all", push: false, voiceEngine: "browser" };
 
 let prefs: Prefs = DEFAULTS;
 let loaded = false;
 const listeners = new Set<() => void>();
 
-function resolveTheme(theme: Theme): "light" | "dark" {
-  if (theme !== "system") return theme;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
 function applyTheme() {
-  document.documentElement.dataset.appTheme = resolveTheme(prefs.theme);
+  document.documentElement.dataset.appTheme = prefs.theme;
 }
 
 function load() {
@@ -48,24 +41,16 @@ function load() {
   } catch {
     prefs = DEFAULTS;
   }
-  // "system" used to be the default, saved along with other settings without anyone picking it.
-  if (prefs.theme === "system" && !prefs.themeChosen) prefs = { ...prefs, theme: DEFAULT_THEME };
+  // Earlier versions could save "system", which is no longer a choice.
+  if (prefs.theme !== "dark") prefs = { ...prefs, theme: "light" };
   applyTheme();
 }
 
 function subscribe(listener: () => void) {
   load();
   listeners.add(listener);
-
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const onSystemChange = () => {
-    if (prefs.theme === "system") applyTheme();
-  };
-  media.addEventListener("change", onSystemChange);
-
   return () => {
     listeners.delete(listener);
-    media.removeEventListener("change", onSystemChange);
   };
 }
 
@@ -81,7 +66,6 @@ export function usePrefs(): Prefs {
 export function setPref<K extends keyof Prefs>(key: K, value: Prefs[K]) {
   load();
   prefs = { ...prefs, [key]: value };
-  if (key === "theme") prefs = { ...prefs, themeChosen: true };
   try {
     window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   } catch {

@@ -112,7 +112,6 @@ export function usePaletteActions({
         id: "theme",
         label: "Toggle light / dark theme",
         icon: <MoonIcon className="size-[18px]" />,
-        // "system" may already be dark, so flip whatever is actually showing.
         run: () => setPref("theme", document.documentElement.dataset.appTheme === "dark" ? "light" : "dark"),
       },
       {
